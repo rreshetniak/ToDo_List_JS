@@ -1,0 +1,11 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  min-height: 100vh;
+
+  font-family: 'Inter', sans-serif;
+  color: var(--color-gray300);
+  background-color: var(--color-gray600);
+}
+

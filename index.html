@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDo List</title>
+  <link rel="stylesheet" href="/ToDo_JS_APP/src/styles/style.css">
+  <script src="/ToDo_JS_APP/script.js" type="module"></script>
+</head>
+<body>
+  <div class="todo" data-js-todo>
+    <div class="todo__header">
+        <img src="/ToDo_JS_APP/src/assets/img/rocket-logo.svg" alt="Rocket logo">
+        <img src="/ToDo_JS_APP/src/assets/img/todo-logo.svg" alt="Todo logo">
+    </div>
+   
+     <div class="todo__content" data-js-todo-content>
+      <!-- Это блок добавления задач начало -->
+      <form class="todo__form up" data-js-todo-new-task-form>
+         <div class="todo__field field">
+           <input 
+             class="field__input" 
+             id="new-task"
+             placeholder="Add new task"
+             autocomplete="off"  
+             data-js-todo-new-task-input>  
+         </div>
+         <button 
+           class="button" 
+           type="submit">
+            Add
+            <img src="/ToDo_JS_APP/src/assets/img/plus.svg" alt="Add button">
+         </button>
+      </form>
+      <!-- Это блок добавления задач конец -->
+      <!-- Это блок поиска начало -->
+      <form class="todo__form" data-js-todo-search-task-form>
+         <div class="todo__field field todo__field-icon">
+           <input 
+             class="field__input" 
+             id="search-task"
+             placeholder="Search task"
+             autocomplete="off"
+             type="search"
+             data-js-todo-search-task-input>    
+             <button 
+               class="search-icon" 
+               type="button">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 14L11.1 11.1M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z" stroke="#1E1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+       
+             </button>
+         </div>
+      </form>
+    <!-- Это блок поиска конец -->
+
+    <!-- Блок с информацией о завершённых задачах начало -->
+      <div class="todo__info">
+
+        <div class="todo__total-tasks">
+          Total tasks: <span data-js-todo-total-tasks>0</span>
+        </div>
+        <div class="todo__filtered-tasks" data-js-todo-shown-wrapper hidden>
+        <!-- <div class="todo__filtered-tasks" data-js-todo-shown-wrapper> -->
+          Filtered tasks: <span data-js-todo-filtered-tasks>0</span>
+        </div>
+        <div class="todo__filters" data-js-todo-filters-list>
+          <label for="todo-filter" class="todo__filters-label">Shown:</label>
+          <select id="todo-filter" class="todo__filters-select" data-js-todo-filter>
+            <option value="all">All tasks</option>
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+          </select>
+
+        </div>
+      </div>
+    <!-- Блок с информацией о завершённых задачах конец -->
+
+     <div class="todo__divider"></div>
+    <!-- Список самих задач начало -->
+     <ul class="todo__list" data-js-todo-list>
+      <li class="todo__item todo-item">
+        <input 
+          type="checkbox" 
+          id="todo-1" 
+          class="todo-item__checkbox">
+        <label 
+          for="todo-1" 
+          class="todo-item__label">
+            ToDo 1
+        </label>
+        <button 
+          class="todo-item__delete-button"
+          type="button"
+          aria-label="delete"
+          title="delete"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.2021 9.98548H12.8716V15.5073H14.2021V9.98548Z" fill="#808080"/>
+              <path d="M11.4624 9.98548H10.1318V15.5073H11.4624V9.98548Z" fill="#808080"/>
+              <path d="M18.478 7.16712C18.4754 7.03061 18.4295 6.89846 18.3469 6.78975C18.2642 6.68104 18.1492 6.6014 18.0184 6.56232C17.9596 6.53782 17.8974 6.52252 17.8339 6.51696H14.2868C14.1525 6.07791 13.8808 5.69355 13.5117 5.42047C13.1426 5.14739 12.6956 5 12.2365 5C11.7774 5 11.3304 5.14739 10.9613 5.42047C10.5922 5.69355 10.3205 6.07791 10.1862 6.51696H6.63911C6.58068 6.51814 6.52269 6.52729 6.46674 6.54418H6.45162C6.31318 6.58701 6.19334 6.67547 6.11163 6.79515C6.02992 6.91483 5.99117 7.05866 6.00169 7.20319C6.01222 7.34771 6.0714 7.48441 6.16958 7.59099C6.26776 7.69757 6.39916 7.76774 6.54234 7.79006L7.25298 17.5334C7.26382 17.9127 7.41693 18.2741 7.68191 18.5458C7.94688 18.8175 8.30435 18.9797 8.68332 19H15.7867C16.1662 18.9804 16.5244 18.8186 16.79 18.5468C17.0556 18.2751 17.2092 17.9132 17.22 17.5334L17.9277 7.79914C18.0802 7.77797 18.22 7.70232 18.3212 7.58615C18.4223 7.46999 18.478 7.32116 18.478 7.16712ZM12.2365 6.21456C12.3661 6.21458 12.4943 6.24146 12.6129 6.29351C12.7316 6.34556 12.8382 6.42164 12.926 6.51696H11.547C11.6346 6.42135 11.7411 6.34507 11.8599 6.29299C11.9786 6.24092 12.1069 6.21421 12.2365 6.21456ZM15.7867 17.7904H8.68332C8.60168 17.7904 8.47467 17.6573 8.45955 17.4457L7.75798 7.81123H16.715L16.0135 17.4457C15.9984 17.6573 15.8714 17.7904 15.7867 17.7904Z" fill="#808080"/>
+            </svg>
+
+        </button>
+
+      </li>
+      <li class="todo__item todo-item">
+        <input 
+          type="checkbox" 
+          id="todo-2" 
+          class="todo-item__checkbox">
+        <label 
+          for="todo-2" 
+          class="todo-item__label">
+            ToDo 2
+        </label>
+        <button 
+          class="todo-item__delete-button"
+          type="button"
+          aria-label="delete"
+          title="delete"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.2021 9.98548H12.8716V15.5073H14.2021V9.98548Z" fill="#808080"/>
+              <path d="M11.4624 9.98548H10.1318V15.5073H11.4624V9.98548Z" fill="#808080"/>
+              <path d="M18.478 7.16712C18.4754 7.03061 18.4295 6.89846 18.3469 6.78975C18.2642 6.68104 18.1492 6.6014 18.0184 6.56232C17.9596 6.53782 17.8974 6.52252 17.8339 6.51696H14.2868C14.1525 6.07791 13.8808 5.69355 13.5117 5.42047C13.1426 5.14739 12.6956 5 12.2365 5C11.7774 5 11.3304 5.14739 10.9613 5.42047C10.5922 5.69355 10.3205 6.07791 10.1862 6.51696H6.63911C6.58068 6.51814 6.52269 6.52729 6.46674 6.54418H6.45162C6.31318 6.58701 6.19334 6.67547 6.11163 6.79515C6.02992 6.91483 5.99117 7.05866 6.00169 7.20319C6.01222 7.34771 6.0714 7.48441 6.16958 7.59099C6.26776 7.69757 6.39916 7.76774 6.54234 7.79006L7.25298 17.5334C7.26382 17.9127 7.41693 18.2741 7.68191 18.5458C7.94688 18.8175 8.30435 18.9797 8.68332 19H15.7867C16.1662 18.9804 16.5244 18.8186 16.79 18.5468C17.0556 18.2751 17.2092 17.9132 17.22 17.5334L17.9277 7.79914C18.0802 7.77797 18.22 7.70232 18.3212 7.58615C18.4223 7.46999 18.478 7.32116 18.478 7.16712ZM12.2365 6.21456C12.3661 6.21458 12.4943 6.24146 12.6129 6.29351C12.7316 6.34556 12.8382 6.42164 12.926 6.51696H11.547C11.6346 6.42135 11.7411 6.34507 11.8599 6.29299C11.9786 6.24092 12.1069 6.21421 12.2365 6.21456ZM15.7867 17.7904H8.68332C8.60168 17.7904 8.47467 17.6573 8.45955 17.4457L7.75798 7.81123H16.715L16.0135 17.4457C15.9984 17.6573 15.8714 17.7904 15.7867 17.7904Z" fill="#808080"/>
+            </svg>
+        </button>
+
+      </li>
+      <li class="todo__item todo-item">
+        <input 
+          type="checkbox" 
+          id="todo-3" 
+          class="todo-item__checkbox">
+        <label 
+          for="todo-3" 
+          class="todo-item__label">
+            ToDo 3
+        </label>
+        <button 
+          class="todo-item__delete-button"
+          type="button"
+          aria-label="delete"
+          title="delete"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.2021 9.98548H12.8716V15.5073H14.2021V9.98548Z" fill="#808080"/>
+              <path d="M11.4624 9.98548H10.1318V15.5073H11.4624V9.98548Z" fill="#808080"/>
+              <path d="M18.478 7.16712C18.4754 7.03061 18.4295 6.89846 18.3469 6.78975C18.2642 6.68104 18.1492 6.6014 18.0184 6.56232C17.9596 6.53782 17.8974 6.52252 17.8339 6.51696H14.2868C14.1525 6.07791 13.8808 5.69355 13.5117 5.42047C13.1426 5.14739 12.6956 5 12.2365 5C11.7774 5 11.3304 5.14739 10.9613 5.42047C10.5922 5.69355 10.3205 6.07791 10.1862 6.51696H6.63911C6.58068 6.51814 6.52269 6.52729 6.46674 6.54418H6.45162C6.31318 6.58701 6.19334 6.67547 6.11163 6.79515C6.02992 6.91483 5.99117 7.05866 6.00169 7.20319C6.01222 7.34771 6.0714 7.48441 6.16958 7.59099C6.26776 7.69757 6.39916 7.76774 6.54234 7.79006L7.25298 17.5334C7.26382 17.9127 7.41693 18.2741 7.68191 18.5458C7.94688 18.8175 8.30435 18.9797 8.68332 19H15.7867C16.1662 18.9804 16.5244 18.8186 16.79 18.5468C17.0556 18.2751 17.2092 17.9132 17.22 17.5334L17.9277 7.79914C18.0802 7.77797 18.22 7.70232 18.3212 7.58615C18.4223 7.46999 18.478 7.32116 18.478 7.16712ZM12.2365 6.21456C12.3661 6.21458 12.4943 6.24146 12.6129 6.29351C12.7316 6.34556 12.8382 6.42164 12.926 6.51696H11.547C11.6346 6.42135 11.7411 6.34507 11.8599 6.29299C11.9786 6.24092 12.1069 6.21421 12.2365 6.21456ZM15.7867 17.7904H8.68332C8.60168 17.7904 8.47467 17.6573 8.45955 17.4457L7.75798 7.81123H16.715L16.0135 17.4457C15.9984 17.6573 15.8714 17.7904 15.7867 17.7904Z" fill="#808080"/>
+            </svg>
+        </button>
+
+      </li>
+     </ul>
+    <!-- Список самих задач конец -->
+    <!-- Область ToDo с дефолтным сообщением (когда нет записей) начало -->
+     <div class="todo__empty-info" todo-empty-hided>
+      <img src="/ToDo_JS_APP/src/assets/img/Clipboard.png" alt="Default icon">
+      <p class="todo__empty-title">
+        You don’t have any tasks yet.
+      </p>
+      <p class="todo__empty-text">
+        Create tasks and organize your to-do items.
+      </p>
+     </div>
+    <!-- Область ToDo с дефолтным сообщением (когда нет записей) конец -->
+     </div>
+  </div>
+</body>
+</html>

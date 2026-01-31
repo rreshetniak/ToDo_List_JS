@@ -1,0 +1,53 @@
+.field__input {
+  height: 54px;
+  width: 100%;
+  color: var(--color-gray100);
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-gray500);
+  padding-left: 16px;
+
+  &:hover {
+    background-color: var(--color-gray400);
+  }
+}
+
+
+.field__input::placeholder{
+  color: var(--color-gray300);
+  opacity: 1;
+  font-size: 16px;
+}
+
+.todo__field-icon {
+  position: relative;
+  
+}
+
+.todo__field-icon .field__input[type="search"]:not(:placeholder-shown) + .search-icon {
+  display: none;
+}
+
+.field__input[type="search"] {
+  /* -webkit-appearance: none;
+  appearance: none; */
+
+  &::-webkit-search-cancel-button {
+    margin-right: 12px;   /* отодвигаем от правого края */
+    transform: scale(1.25); /* чуть увеличиваем */
+    color: var(--color-gray300);
+    opacity: 1;         /* делаем контрастнее */
+    cursor: pointer;
+  } 
+}
+
+/* .field__input::placeholder {
+  color: var(--color-gray300);
+  font-size: 16px;
+} */
+
+.todo__field-icon {
+  position: relative;
+  
+}
+
